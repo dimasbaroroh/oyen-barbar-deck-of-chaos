@@ -1,5 +1,11 @@
 # Oyen Barbar: Deck of Chaos 🐱🃏
 
+[![make.fun](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600/dimasbaroroh/oyen-barbar-deck-of-chaos/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600/dimasbaroroh/oyen-barbar-deck-of-chaos/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+
+Entry untuk bounty [Make the best roguelike deckbuilder game](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600) di make.fun — deadline 12 Dec 2026 23:00 WIB.
+
 Roguelike deckbuilder orisinal: si Oyen mengamuk melawan Vacuum Jahat, Laser
 Merah, dan Kardus Kekecilan di dalam rumah, lalu menantang Vacuum Raksasa di
 ruang terakhir. Dibuat untuk bounty make.fun "Make the best roguelike
