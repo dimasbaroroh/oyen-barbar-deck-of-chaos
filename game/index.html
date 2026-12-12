@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyen Barbar: Deck of Chaos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🐱 OYEN BARBAR <span>Deck of Chaos</span></div>
+    <div class="stats">
+      <div class="stat" id="stat-hp">❤ HP <b>60/60</b></div>
+      <div class="stat" id="stat-gold">🪙 <b>0</b></div>
+      <div class="stat" id="stat-deck">🂠 DECK <b>12</b></div>
+      <div class="stat" id="stat-floor">🏠 RUANG <b>1/9</b></div>
+      <button id="btn-sound" title="Suara (M)">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- Title screen -->
+    <section id="screen-title" class="screen">
+      <div class="title-cat">🐱</div>
+      <h1>OYEN BARBAR</h1>
+      <h2>Deck of Chaos</h2>
+      <p class="tagline">Si oyen mengamuk! Susun deck, lawan Vacuum, Laser Merah,
+        dan Kardus Kekecilan — lalu kalahkan Vacuum Raksasa di ujung peta.</p>
+      <button id="btn-start" class="big-btn">▶ MULAI RUN</button>
+      <div class="howto">
+        <div><b>🖱️ Klik</b> kartu untuk memainkannya</div>
+        <div><b>1–5</b> mainkan kartu dari tangan</div>
+        <div><b>E</b> akhiri giliran &nbsp;•&nbsp; <b>R</b> run baru &nbsp;•&nbsp; <b>M</b> suara</div>
+      </div>
+      <p class="credits">Game orisinal • dibuat untuk bounty make.fun • tanpa aset luar</p>
+    </section>
+
+    <!-- Map screen -->
+    <section id="screen-map" class="screen hidden">
+      <h2 class="screen-title">🗺️ PETA RUMAH — pilih ruang berikutnya</h2>
+      <p class="screen-sub">Setiap ruang adalah satu pertarungan, istirahat, atau harta. Kalahkan bos di ruang ke-9 untuk menang.</p>
+      <div id="map"></div>
+      <div id="map-legend">
+        <span>⚔️ Pertarungan</span><span>👹 Elite</span><span>💤 Istirahat</span>
+        <span>🎁 Harta</span><span>👑 Bos</span>
+      </div>
+    </section>
+
+    <!-- Combat screen -->
+    <section id="screen-combat" class="screen hidden">
+      <div id="energy-bar">
+        <div class="energy" id="energy">⚡ 3 / 3</div>
+        <div class="turn-label" id="turn-label">Giliran 1 — giliranmu!</div>
+        <div class="piles">
+          <span id="pile-draw">Draw 7</span>
+          <span id="pile-discard">Buang 0</span>
+        </div>
+      </div>
+      <div id="enemies"></div>
+      <div id="player-row">
+        <div id="player-card">
+          <div class="player-face">🐱</div>
+          <div class="player-info">
+            <div class="player-name">OYEN <span id="player-buffs"></span></div>
+            <div class="hpbar"><div id="player-hp-fill"></div><span id="player-hp-text"></span></div>
+            <div id="player-block">🛡️ Block 0</div>
+          </div>
+        </div>
+        <div id="log"></div>
+      </div>
+      <div id="hand"></div>
+      <div id="combat-actions">
+        <button id="btn-end-turn" class="big-btn">⏭ AKHIRI GILIRAN (E)</button>
+      </div>
+    </section>
+
+    <!-- Reward screen -->
+    <section id="screen-reward" class="screen hidden">
+      <h2 class="screen-title">🎁 Pilih 1 kartu hadiah!</h2>
+      <p class="screen-sub">Kartu baru masuk ke deck kamu.</p>
+      <div id="reward-cards"></div>
+      <button id="btn-skip-reward" class="big-btn ghost">Lewati</button>
+    </section>
+
+    <!-- Rest screen -->
+    <section id="screen-rest" class="screen hidden">
+      <h2 class="screen-title">💤 Istirahat di Kasur Empuk</h2>
+      <p class="screen-sub">Oyen tidur sebentar. Pilih satu:</p>
+      <div class="rest-choices">
+        <button id="btn-rest-heal" class="big-btn">❤ Pulih 18 HP</button>
+        <button id="btn-rest-upgrade" class="big-btn">⬆️ Upgrade 1 kartu acak</button>
+      </div>
+    </section>
+
+    <!-- Treasure screen -->
+    <section id="screen-treasure" class="screen hidden">
+      <h2 class="screen-title">🎁 Kotak Harta di Bawah Sofa!</h2>
+      <p class="screen-sub" id="treasure-text"></p>
+      <button id="btn-treasure-ok" class="big-btn">Ambil &amp; Lanjut</button>
+    </section>
+
+    <!-- End screens -->
+    <section id="screen-win" class="screen hidden">
+      <div class="title-cat">🏆</div>
+      <h1>MENANG!</h1>
+      <h2>Oyen menaklukkan Vacuum Raksasa!</h2>
+      <p class="tagline" id="win-stats"></p>
+      <button id="btn-again-win" class="big-btn">↻ MAIN LAGI (R)</button>
+    </section>
+    <section id="screen-lose" class="screen hidden">
+      <div class="title-cat">😿</div>
+      <h1>KALAH…</h1>
+      <h2 id="lose-text">Oyen kehabisan HP di ruang ke-3.</h2>
+      <p class="tagline">Deck yang sama tidak akan muncul dua kali — coba susun strategi baru!</p>
+      <button id="btn-again-lose" class="big-btn">↻ COBA LAGI (R)</button>
+    </section>
+  </main>
+
+  <footer id="bottombar">
+    <span>Deck: susun kombo Cakar + Laser Merah. Perhatikan intent musuh sebelum menyerang!</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* Oyen Barbar: Deck of Chaos — warm living-room palette, dark so cards pop. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #241a12 radial-gradient(circle at 50% 0%, #4a2f1d 0%, #241a12 70%);
+  color: #ffe9c4; font-family: "Trebuchet MS", Verdana, sans-serif;
+  overflow: hidden;
+}
+#app { width: 1280px; height: 720px; margin: 0 auto; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+#topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px; background: #1a120b; border-bottom: 3px solid #ff9f1c;
+}
+.brand { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #ffb703; }
+.brand span { color: #ffe9c4; font-size: 16px; letter-spacing: 2px; }
+.stats { display: flex; gap: 10px; align-items: center; }
+.stat { background: #3a2415; border: 2px solid #6b4423; border-radius: 10px; padding: 6px 12px; font-size: 15px; }
+.stat b { color: #ffb703; }
+#btn-sound { background: #3a2415; color: #ffe9c4; border: 2px solid #6b4423; border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 15px; }
+
+#stage { flex: 1; position: relative; overflow: hidden; }
+.screen { position: absolute; inset: 0; padding: 18px 28px; overflow: hidden; }
+.screen-title { text-align: center; font-size: 28px; color: #ffb703; margin-bottom: 4px; }
+.screen-sub { text-align: center; color: #d9b48a; margin-bottom: 14px; font-size: 15px; }
+
+.big-btn {
+  background: linear-gradient(#ff9f1c, #e07b00); color: #241203; border: none;
+  border-radius: 12px; padding: 13px 26px; font-size: 19px; font-weight: 900;
+  cursor: pointer; box-shadow: 0 4px 0 #8a4b00; font-family: inherit;
+}
+.big-btn:hover { filter: brightness(1.12); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a4b00; }
+.big-btn.ghost { background: #3a2415; color: #ffe9c4; box-shadow: 0 4px 0 #1a120b; border: 2px solid #6b4423; }
+
+/* ---- Title ---- */
+#screen-title { text-align: center; padding-top: 40px; }
+.title-cat { font-size: 96px; line-height: 1; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+#screen-title h1 { font-size: 64px; color: #ffb703; letter-spacing: 3px; text-shadow: 0 4px 0 #8a4b00; }
+#screen-title h2 { font-size: 30px; color: #ff6b35; letter-spacing: 6px; margin: 2px 0 14px; }
+.tagline { max-width: 640px; margin: 0 auto 22px; font-size: 17px; line-height: 1.5; color: #ffe9c4; }
+.howto { display: flex; gap: 14px; justify-content: center; margin-top: 26px; font-size: 14px; color: #d9b48a; flex-wrap: wrap; }
+.howto div { background: #1a120b; border: 1px solid #6b4423; border-radius: 9px; padding: 8px 12px; }
+.credits { margin-top: 18px; font-size: 12px; color: #8a6b4a; }
+
+/* ---- Map ---- */
+#map { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 26px; }
+.map-col { display: flex; flex-direction: column; gap: 26px; align-items: center; }
+.map-node {
+  width: 92px; height: 92px; border-radius: 50%; border: 4px solid #6b4423;
+  background: #3a2415; font-size: 34px; cursor: pointer; color: #ffe9c4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: inherit; position: relative;
+}
+.map-node small { font-size: 11px; margin-top: 2px; }
+.map-node.available { border-color: #ffb703; box-shadow: 0 0 0 4px rgba(255,183,3,.35), 0 0 18px rgba(255,183,3,.5); background: #5a3a1a; }
+.map-node.available:hover { transform: scale(1.08); }
+.map-node.done { opacity: .35; border-color: #3a7d44; }
+.map-node.boss { width: 110px; height: 110px; font-size: 44px; border-color: #ff3b30; }
+.map-arrow { font-size: 30px; color: #6b4423; }
+#map-legend { text-align: center; margin-top: 30px; font-size: 14px; color: #d9b48a; }
+#map-legend span { margin: 0 12px; }
+
+/* ---- Combat ---- */
+#energy-bar { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
+.energy { background: #0b3d91; border: 2px solid #4da3ff; border-radius: 10px; padding: 8px 16px; font-size: 20px; font-weight: 900; color: #bfe3ff; }
+.turn-label { font-size: 16px; color: #d9b48a; }
+.piles { margin-left: auto; display: flex; gap: 10px; font-size: 14px; }
+.piles span { background: #3a2415; border: 2px solid #6b4423; border-radius: 8px; padding: 6px 10px; }
+
+#enemies { display: flex; gap: 18px; justify-content: center; min-height: 168px; }
+.enemy {
+  width: 250px; background: #3a1a1a; border: 3px solid #8a2f2f; border-radius: 14px;
+  padding: 10px 14px; text-align: center; position: relative;
+}
+.enemy.dead { opacity: .3; filter: grayscale(1); }
+.enemy-face { font-size: 56px; line-height: 1.1; }
+.enemy-name { font-size: 17px; font-weight: 900; color: #ffb703; }
+.intent {
+  display: inline-block; margin: 6px 0; padding: 5px 12px; border-radius: 20px;
+  background: #ff3b30; color: #fff; font-weight: 900; font-size: 14px;
+}
+.intent.block { background: #4da3ff; }
+.intent.buff { background: #9b5de5; }
+.hpbar { height: 18px; background: #1a120b; border-radius: 9px; overflow: hidden; position: relative; margin-top: 6px; }
+.hpbar > div { height: 100%; background: linear-gradient(90deg, #e63946, #ff6b6b); transition: width .3s; }
+.hpbar span { position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 18px; font-weight: 700; }
+.enemy-block { font-size: 13px; color: #bfe3ff; margin-top: 4px; }
+
+#player-row { display: flex; gap: 16px; align-items: stretch; margin-top: 12px; }
+#player-card {
+  display: flex; gap: 12px; align-items: center; background: #3a2415;
+  border: 3px solid #ff9f1c; border-radius: 14px; padding: 10px 16px; width: 340px;
+}
+.player-face { font-size: 56px; }
+.player-name { font-size: 18px; font-weight: 900; color: #ffb703; }
+#player-card .hpbar { width: 210px; }
+#player-card .hpbar > div { background: linear-gradient(90deg, #2a9d8f, #52d1a8); }
+#player-block { font-size: 13px; color: #bfe3ff; margin-top: 4px; }
+#log {
+  flex: 1; background: #1a120b; border: 2px solid #6b4423; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; line-height: 1.55; color: #d9b48a; overflow-y: auto; max-height: 104px;
+}
+#log b { color: #ffb703; }
+
+#hand { display: flex; gap: 10px; justify-content: center; margin-top: 12px; min-height: 158px; }
+.card {
+  width: 148px; min-height: 150px; background: linear-gradient(#fff3d6, #ffe1a8);
+  color: #241203; border-radius: 12px; border: 3px solid #8a5a19; padding: 8px 10px;
+  cursor: pointer; font-family: inherit; text-align: left; position: relative;
+  box-shadow: 0 4px 0 rgba(0,0,0,.4);
+}
+.card:hover:not(:disabled) { transform: translateY(-10px); border-color: #ff9f1c; }
+.card:disabled { opacity: .55; cursor: not-allowed; }
+.card-cost {
+  position: absolute; top: -8px; left: -8px; width: 30px; height: 30px; border-radius: 50%;
+  background: #0b3d91; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #bfe3ff; font-size: 16px;
+}
+.card-name { font-size: 15px; font-weight: 900; text-align: center; margin: 2px 0 4px; }
+.card-art { font-size: 34px; text-align: center; }
+.card-text { font-size: 12px; line-height: 1.35; text-align: center; padding-bottom: 18px; }
+.card-type { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 10px; letter-spacing: 1px; color: #8a5a19; font-weight: 700; }
+.card.upgraded { border-color: #2a9d8f; background: linear-gradient(#e0fff4, #b8f5dd); }
+#combat-actions { text-align: center; margin-top: 6px; }
+
+/* ---- Reward / rest / treasure ---- */
+#reward-cards { display: flex; gap: 16px; justify-content: center; margin: 26px 0; }
+#reward-cards .card { min-height: 170px; width: 170px; }
+.rest-choices { display: flex; gap: 18px; justify-content: center; margin-top: 40px; }
+#screen-reward, #screen-rest, #screen-treasure, #screen-win, #screen-lose { text-align: center; padding-top: 70px; }
+#btn-skip-reward { margin-top: 8px; }
+#screen-win h1, #screen-lose h1 { font-size: 60px; color: #ffb703; }
+#screen-lose h1 { color: #ff6b6b; }
+
+#bottombar { padding: 8px 18px; background: #1a120b; border-top: 2px solid #6b4423; font-size: 13px; color: #8a6b4a; text-align: center; }
+.dmg-float { animation: pop .5s ease; }
+@keyframes pop { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
